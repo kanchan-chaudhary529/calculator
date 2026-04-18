@@ -1,28 +1,13 @@
-def calculator():
-    print("Simple Calculator")
-    print("-----------------")
-    
-    while True:
-        try:
-            a = float(input("Enter first number: "))
-            op = input("Enter operator (+, -, *, /): ")
-            b = float(input("Enter second number: "))
+def add(a, b):
+    return a + b
 
-            if op == '+':
-                print(f"Result: {a + b}")
-            elif op == '-':
-                print(f"Result: {a - b}")
-            elif op == '*':
-                print(f"Result: {a * b}")
-            elif op == '/':
-                print(f"Result: {a / b}" if b != 0 else "Error: Division by zero")
-            else:
-                print("Invalid operator!")
+def subtract(a, b):
+    return a - b
 
-        except ValueError:
-            print("Invalid input! Please enter numbers only.")
+def multiply(a, b):
+    return a * b
 
-        if input("\nCalculate again? (y/n): ").lower() != 'y':
-            break
-
-calculator()
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
